@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffb6d9,#ffd6e8,#ffffff);
+    overflow:hidden;
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(15px);
+    padding:40px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+h1{
+    font-family:'Pacifico',cursive;
+    color:#ff4f8b;
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+p{
+    color:#555;
+    line-height:1.8;
+    margin-bottom:15px;
+}
+
+.btn{
+    margin-top:20px;
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#ff6fa8,#ff9dc5);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.hidden{
+    display:none;
+    margin-top:20px;
+    color:#ff4f8b;
+    font-weight:500;
+}
+
+.heart{
+    position:absolute;
+    color:#ff7ca8;
+    font-size:20px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px);
+        opacity:1;
+    }
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Happy Birthday 🎂</h1>
+
+    <p>
+        Selamat ulang tahun untuk seseorang yang
+        sampai sekarang masih sulit aku lupakan.
+    </p>
+
+    <p>
+        Terima kasih karena pernah hadir dan menjadi
+        bagian dari cerita hidupku.
+        Semoga semua hal baik selalu datang untukmu.
+    </p>
+
+    <p>
+        Walaupun kita sudah tidak bersama,
+        aku tetap mendoakan kebahagiaanmu dari jauh.
+    </p>
+
+    <button class="btn" onclick="showMessage()">
+        Klik di sini yaa 🤍
+    </button>
+
+    <div id="message" class="hidden">
+        Selamat ulang tahun.
+        Semoga kamu selalu bahagia, dan semoga suatu hari
+        aku bisa mengingatmu tanpa rasa kehilangan.
+    </div>
+</div>
+
+<!-- Musik -->
+<audio id="bgMusic" autoplay loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function showMessage(){
+    document.getElementById("message").style.display = "block";
+}
+
+// Memutar musik
+window.addEventListener("load", () => {
+    const music = document.getElementById("bgMusic");
+
+    music.play().catch(() => {
+        document.addEventListener("click", () => {
+            music.play();
+        }, { once: true });
+    });
+});
+
+// Efek hati
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration =
+        (Math.random() * 3 + 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 300);
+</script>
+
+</body>
+</html>
